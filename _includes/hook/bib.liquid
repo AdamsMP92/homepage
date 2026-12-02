@@ -7,3 +7,8 @@
     {% capture entrytype %}{{ entrytype }}, {{ formatted_pages }}{% endcapture %}
   {% endif %}
 {% endif %}
+
+{% if entry.author_role %}
+  {% comment %}The bibliography layout renders this after the rest of the citation.{% endcomment %}
+  {% capture entryyear %}{{ entryyear }}<span class="publication-author-role">{{ entry.author_role | escape }}</span>{% endcapture %}
+{% endif %}
